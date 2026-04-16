@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WGIA VENDAS — Roupas de Marca Baratas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config={theme:{extend:{fontFamily:{serif:['Cormorant Garamond','serif'],sans:['Inter','sans-serif']}}}}
+  </script>
+  <style>
+    body{font-family:'Inter',sans-serif}.font-serif{font-family:'Cormorant Garamond',serif}
+    .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+    @keyframes slideOut{from{transform:translateX(0)}to{transform:translateX(100%)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(16px) scale(.95)}}
+    @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 8px rgba(234,88,12,.3)}50%{box-shadow:0 0 20px rgba(234,88,12,.6)}}
+    @keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-4px)}20%,40%,60%,80%{transform:translateX(4px)}}
+    @keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
+    .animate-fade-up{animation:fadeUp .7s ease-out forwards}.animate-fade-in{animation:fadeIn .5s ease-out forwards}
+    .animate-slide-in{animation:slideIn .3s ease-out forwards}.animate-slide-out{animation:slideOut .25s ease-in forwards}
+    .animate-bounce-slow{animation:bounce 2s infinite}.animate-toast-in{animation:toastIn .35s ease-out forwards}
+    .animate-toast-out{animation:toastOut .25s ease-in forwards}.animate-marquee{animation:marquee 40s linear infinite}
+    .animate-pulse-glow{animation:pulseGlow 2s ease-in-out infinite}.animate-scale-in{animation:scaleIn .3s ease-out forwards}
+    .animate-shake{animation:shake .5s ease-in-out}.animate-float-up{animation:floatUp 1.5s ease-out forwards}
+    .delay-100{animation-delay:.1s}.delay-200{animation-delay:.2s}.delay-300{animation-delay:.3s}
+    .product-card:hover .product-img{transform:scale(1.07)}
+    .product-card:hover .quick-add{opacity:1;transform:translateY(0)}
+    .quick-add{opacity:0;transform:translateY(8px);transition:all .25s ease}
+    .filter-btn.active{background:#ea580c;color:#fff;border-color:#ea580c}
+    .brand-btn.active{background:#1c1917;color:#fff;border-color:#1c1917}
+    .hero-gradient{background:linear-gradient(135deg,rgba(28,25,23,.88),rgba(28,25,23,.3),rgba(28,25,23,.75))}
+    .overlay-bg{background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+    .toast-box{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .marquee-track{display:flex;width:max-content}
+    .size-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+    .size-btn:hover,.size-btn.selected{background:#1c1917;color:#fff;border-color:#1c1917}
+    .cat-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .input-field{width:100%;padding:12px 16px;border:1.5px solid #e7e5e4;border-radius:12px;font-size:14px;transition:all .2s;outline:none;background:#fff}
+    .input-field:focus{border-color:#ea580c;box-shadow:0 0 0 3px rgba(234,88,12,.1)}
+    .input-field::placeholder{color:#a8a29e}
+    .input-field.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.1);animation:shake .5s ease-in-out}
+    .input-field.ok{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.1)}
+    .field-error{font-size:11px;color:#ef4444;margin-top:4px;display:none;align-items:center;gap:4px}
+    .field-error.show{display:flex}
+    .tab-btn{padding:10px 20px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;color:#78716c}
+    .tab-btn.active{color:#ea580c;border-bottom-color:#ea580c}
+    .tab-btn:hover{color:#1c1917}
+    .password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:#a8a29e;transition:color .2s}
+    .password-toggle:hover{color:#1c1917}
+    .user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.12);border:1px solid #f5f5f4;min-width:220px;overflow:hidden;z-index:100}
+    .strength-bar{height:3px;border-radius:2px;transition:all .3s}
+    .whatsapp-float{position:fixed;bottom:24px;left:24px;z-index:50;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s;cursor:pointer}
+    .whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+    .confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+    .confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;top:-10px}
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+<!-- MARQUEE -->
+<div class="bg-orange-600 py-2 overflow-hidden">
+  <div class="marquee-track animate-marquee">
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">🔥 R$19,90 camisetas</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">🚚 Frete grátis acima de R$199</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">💳 12x sem juros</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">✅ 100% Original</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">📱 Siga @wgiavendas</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">🔥 R$19,90 camisetas</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">🚚 Frete grátis acima de R$199</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">💳 12x sem juros</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">✅ 100% Original</span><span class="text-white/60 mx-2">•</span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mx-6">📱 Siga @wgiavendas</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" class="fixed top-[32px] left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-14 sm:h-16">
+      <a href="#" class="flex items-center gap-1"><span class="iconify text-orange-500" data-icon="lucide:flame" data-width="22" data-height="22"></span><span class="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">WGIA<span class="text-orange-400">VENDAS</span></span></a>
+      <div class="hidden lg:flex items-center gap-7">
+        <a href="#inicio" class="text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-orange-400 transition-colors">Início</a>
+        <a href="#produtos" class="text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-orange-400 transition-colors">Loja</a>
+        <a href="#ofertas" class="text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-orange-400 transition-colors">Ofertas</a>
+        <a href="#contato" class="text-xs font-semibold uppercase tracking-wider text-stone-200 hover:text-orange-400 transition-colors">Contato</a>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button onclick="openSearch()" class="text-stone-200 hover:text-orange-400 transition-colors p-2"><span class="iconify" data-icon="lucide:search" data-width="19" data-height="19"></span></button>
+        <a href="https://instagram.com" target="_blank" class="hidden sm:flex text-stone-200 hover:text-pink-400 transition-colors p-2"><span class="iconify" data-icon="lucide:instagram" data-width="19" data-height="19"></span></a>
+        <a href="https://facebook.com" target="_blank" class="hidden sm:flex text-stone-200 hover:text-blue-400 transition-colors p-2"><span class="iconify" data-icon="lucide:facebook" data-width="19" data-height="19"></span></a>
+        <div class="relative" id="user-area">
+          <button onclick="handleUserClick()" id="user-btn" class="text-stone-200 hover:text-orange-400 transition-colors p-2 relative">
+            <span class="iconify" data-icon="lucide:user" data-width="19" data-height="19"></span>
+            <span id="user-dot" class="hidden absolute top-1 right-1 w-2 h-2 bg-emerald-400 rounded-full"></span>
+          </button>
+          <div id="user-dropdown" class="user-dropdown hidden animate-scale-in">
+            <div class="px-4 py-3 border-b border-stone-100"><p class="text-xs text-stone-400">Olá,</p><p id="dropdown-name" class="text-sm font-bold text-stone-900"></p><p id="dropdown-email" class="text-[11px] text-stone-400 truncate"></p></div>
+            <div class="py-1">
+              <button onclick="openProfile()" class="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm text-stone-600 hover:bg-stone-50 transition-colors"><span class="iconify text-stone-400" data-icon="lucide:user-circle" data-width="16" data-height="16"></span>Meu Perfil</button>
+              <button onclick="openOrders()" class="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm text-stone-600 hover:bg-stone-50 transition-colors"><span class="iconify text-stone-400" data-icon="lucide:package" data-width="16" data-height="16"></span>Meus Pedidos</button>
+              <button onclick="openAddresses()" class="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm text-stone-600 hover:bg-stone-50 transition-colors"><span class="iconify text-stone-400" data-icon="lucide:map-pin" data-width="16" data-height="16"></span>Endereços</button>
+            </div>
+            <div class="border-t border-stone-100 py-1"><button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-2.5 text-left text-sm text-red-500 hover:bg-red-50 transition-colors"><span class="iconify" data-icon="lucide:log-out" data-width="16" data-height="16"></span>Sair</button></div>
+          </div>
+        </div>
+        <button onclick="toggleCart()" class="relative text-stone-200 hover:text-orange-400 transition-colors p-2"><span class="iconify" data-icon="lucide:shopping-bag" data-width="19" data-height="19"></span><span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-orange-500 text-white text-[9px] font-black rounded-full flex items-center justify-center hidden" style="width:18px;height:18px">0</span></button>
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-stone-200 hover:text-orange-400 transition-colors p-2"><span class="iconify" data-icon="lucide:menu" data-width="21" data-height="21"></span></button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-stone-900/95 backdrop-blur-lg border-t border-stone-700/50">
+    <div class="px-5 py-3 space-y-1">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-100 hover:text-orange-400 py-2.5">Início</a>
+      <a href="#produtos" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-100 hover:text-orange-400 py-2.5">Loja</a>
+      <a href="#ofertas" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-100 hover:text-orange-400 py-2.5">Ofertas</a>
+      <a href="#contato" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-100 hover:text-orange-400 py-2.5">Contato</a>
+      <div class="flex items-center gap-4 py-3 border-t border-stone-700/50 mt-2">
+        <a href="https://instagram.com" target="_blank" class="text-stone-300 hover:text-pink-400 transition-colors"><span class="iconify" data-icon="lucide:instagram" data-width="18" data-height="18"></span></a>
+        <a href="https://facebook.com" target="_blank" class="text-stone-300 hover:text-blue-400 transition-colors"><span class="iconify" data-icon="lucide:facebook" data-width="18" data-height="18"></span></a>
+        <a href="https://wa.me/5511999999999" target="_blank" class="text-stone-300 hover:text-green-400 transition-colors"><span class="iconify" data-icon="lucide:message-circle" data-width="18" data-height="18"></span></a>
+        <button onclick="toggleMobileMenu();handleUserClick()" class="text-stone-300 hover:text-orange-400 transition-colors"><span class="iconify" data-icon="lucide:user" data-width="18" data-height="18"></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="relative h-screen min-h-[650px] flex items-center overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&h=1080&fit=crop" alt="Loja" class="absolute inset-0 w-full h-full object-cover">
+  <div class="hero-gradient absolute inset-0"></div>
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 bg-orange-500/20 backdrop-blur-sm border border-orange-400/30 rounded-full px-4 py-1.5 mb-5 opacity-0 animate-fade-up"><span class="text-orange-300 text-xs font-bold uppercase tracking-wider">Crie sua conta — Ganhe 10% OFF</span></div>
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-stone-100 tracking-tight leading-[0.92] mb-5 opacity-0 animate-fade-up delay-100">Roupas de Marca<br><span class="text-orange-400">Preço Baixo</span></h1>
+      <p class="text-sm sm:text-base text-stone-300 font-light max-w-md mb-7 opacity-0 animate-fade-up delay-200">Camisetas R$19,90. Moletom R$49,90. Siga @wgiavendas no Instagram.</p>
+      <div class="flex flex-col sm:flex-row gap-3 opacity-0 animate-fade-up delay-300">
+        <a href="#produtos" class="bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm px-8 py-4 rounded-full transition-colors inline-flex items-center justify-center gap-2 shadow-lg shadow-orange-600/30">Ver Roupas <span class="iconify" data-icon="lucide:arrow-right" data-width="16" data-height="16"></span></a>
+        <button onclick="openAuth('register')" class="border border-white/25 hover:border-white/50 text-white font-semibold text-sm px-8 py-4 rounded-full transition-all inline-flex items-center justify-center gap-2 backdrop-blur-sm">Criar Conta Grátis</button>
+      </div>
+      <div class="flex items-center gap-4 mt-6 opacity-0 animate-fade-up delay-400">
+        <a href="https://instagram.com" target="_blank" class="text-stone-300 hover:text-pink-400 transition-colors"><span class="iconify" data-icon="lucide:instagram" data-width="20" data-height="20"></span></a>
+        <a href="https://facebook.com" target="_blank" class="text-stone-300 hover:text-blue-400 transition-colors"><span class="iconify" data-icon="lucide:facebook" data-width="20" data-height="20"></span></a>
+        <a href="https://wa.me/5511999999999" target="_blank" class="text-stone-300 hover:text-green-400 transition-colors"><span class="iconify" data-icon="lucide:message-circle" data-width="20" data-height="20"></span></a>
+        <span class="text-xs text-stone-400 ml-1">@wgiavendas</span>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-7 left-1/2 -translate-x-1/2 animate-bounce-slow"><span class="iconify text-stone-100/40" data-icon="lucide:chevron-down" data-width="24" data-height="24"></span></div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="bg-stone-900 border-y border-stone-700/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="flex items-center gap-2.5"><span class="iconify text-orange-400 flex-shrink-0" data-icon="lucide:shield-check" data-width="18" data-height="18"></span><div><p class="text-xs font-bold text-stone-100">100% Original</p><p class="text-[10px] text-stone-500">Nota fiscal</p></div></div>
+      <div class="flex items-center gap-2.5"><span class="iconify text-orange-400 flex-shrink-0" data-icon="lucide:truck" data-width="18" data-height="18"></span><div><p class="text-xs font-bold text-stone-100">Frete Grátis</p><p class="text-[10px] text-stone-500">Acima de R$199</p></div></div>
+      <div class="flex items-center gap-2.5"><span class="iconify text-orange-400 flex-shrink-0" data-icon="lucide:refresh-cw" data-width="18" data-height="18"></span><div><p class="text-xs font-bold text-stone-100">Troca Grátis</p><p class="text-[10px] text-stone-500">Até 30 dias</p></div></div>
+      <div class="flex items-center gap-2.5"><span class="iconify text-orange-400 flex-shrink-0" data-icon="lucide:credit-card" data-width="18" data-height="18"></span><div><p class="text-xs font-bold text-stone-100">12x Sem Juros</p><p class="text-[10px] text-stone-500">No cartão</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VANTAGENS CONTA -->
+<section class="py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8"><p class="text-[11px] font-black uppercase tracking-[0.2em] text-orange-600 mb-2">Exclusivo</p><h2 class="font-serif text-3xl font-bold tracking-tight text-stone-900">Vantagens de Ter uma Conta</h2></div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <button onclick="openAuth('register')" class="group bg-stone-50 hover:bg-orange-50 rounded-2xl p-5 text-left transition-all border border-stone-100 hover:border-orange-200"><div class="w-10 h-10 bg-orange-100 group-hover:bg-orange-200 rounded-xl flex items-center justify-center mb-3 transition-colors"><span class="iconify text-orange-600" data-icon="lucide:percent" data-width="20" data-height="20"></span></div><h3 class="text-sm font-bold text-stone-900 mb-1">10% OFF</h3><p class="text-xs text-stone-500 font-light">Na primeira compra.</p></button>
+      <button onclick="openAuth('register')" class="group bg-stone-50 hover:bg-orange-50 rounded-2xl p-5 text-left transition-all border border-stone-100 hover:border-orange-200"><div class="w-10 h-10 bg-orange-100 group-hover:bg-orange-200 rounded-xl flex items-center justify-center mb-3 transition-colors"><span class="iconify text-orange-600" data-icon="lucide:truck" data-width="20" data-height="20"></span></div><h3 class="text-sm font-bold text-stone-900 mb-1">Frete grátis sempre</h3><p class="text-xs text-stone-500 font-light">Para logados.</p></button>
+      <button onclick="openAuth('register')" class="group bg-stone-50 hover:bg-orange-50 rounded-2xl p-5 text-left transition-all border border-stone-100 hover:border-orange-200"><div class="w-10 h-10 bg-orange-100 group-hover:bg-orange-200 rounded-xl flex items-center justify-center mb-3 transition-colors"><span class="iconify text-orange-600" data-icon="lucide:gift" data-width="20" data-height="20"></span></div><h3 class="text-sm font-bold text-stone-900 mb-1">Ofertas antecipadas</h3><p class="text-xs text-stone-500 font-light">24h antes.</p></button>
+      <button onclick="openAuth('register')" class="group bg-stone-50 hover:bg-orange-50 rounded-2xl p-5 text-left transition-all border border-stone-100 hover:border-orange-200"><div class="w-10 h-10 bg-orange-100 group-hover:bg-orange-200 rounded-xl flex items-center justify-center mb-3 transition-colors"><span class="iconify text-orange-600" data-icon="lucide:zap" data-width="20" data-height="20"></span></div><h3 class="text-sm font-bold text-stone-900 mb-1">Checkout rápido</h3><p class="text-xs text-stone-500 font-light">Dados salvos.</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos" class="py-12 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8"><p class="text-[11px] font-black uppercase tracking-[0.2em] text-orange-600 mb-2">Fotos Reais</p><h2 class="font-serif text-3xl font-bold tracking-tight text-stone-900 mb-2">Todas as Roupas</h2></div>
+    <div class="cat-scroll mb-4 -mx-4 px-4"><div class="flex gap-2 w-max pb-1">
+      <button onclick="filterCat('todos',this)" class="filter-btn active text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 transition-all whitespace-nowrap">Todos</button>
+      <button onclick="filterCat('camisetas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Camisetas</button>
+      <button onclick="filterCat('regatas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Regatas</button>
+      <button onclick="filterCat('moletons',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Moletons</button>
+      <button onclick="filterCat('calcas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Calças</button>
+      <button onclick="filterCat('jeans',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Jeans</button>
+      <button onclick="filterCat('shorts',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Shorts</button>
+      <button onclick="filterCat('jaquetas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Jaquetas</button>
+      <button onclick="filterCat('vestidos',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Vestidos</button>
+      <button onclick="filterCat('blusas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Blusas</button>
+      <button onclick="filterCat('saias',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Saias</button>
+      <button onclick="filterCat('tenis',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Tênis</button>
+      <button onclick="filterCat('chapeus',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Bonés</button>
+      <button onclick="filterCat('cuecas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Cuecas/Meias</button>
+      <button onclick="filterCat('pijamas',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Pijamas</button>
+      <button onclick="filterCat('kimono',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Kimonos</button>
+      <button onclick="filterCat('macacao',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Macacões</button>
+      <button onclick="filterCat('coletes',this)" class="filter-btn text-[11px] font-bold px-4 py-2 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Coletes</button>
+    </div></div>
+    <div class="cat-scroll mb-3 -mx-4 px-4"><div class="flex gap-2 w-max pb-1">
+      <button onclick="filterBrand('todas',this)" class="brand-btn active text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 transition-all whitespace-nowrap uppercase tracking-wider">Todas</button>
+      <button onclick="filterBrand('Nike',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Nike</button>
+      <button onclick="filterBrand('Adidas',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Adidas</button>
+      <button onclick="filterBrand('Gucci',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Gucci</button>
+      <button onclick="filterBrand('Zara',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Zara</button>
+      <button onclick="filterBrand('Ralph Lauren',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Ralph Lauren</button>
+      <button onclick="filterBrand('Tommy Hilfiger',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Tommy</button>
+      <button onclick="filterBrand('Calvin Klein',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">CK</button>
+      <button onclick="filterBrand('Vans',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Vans</button>
+      <button onclick="filterBrand('Stüssy',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Stüssy</button>
+      <button onclick="filterBrand('Hering',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Hering</button>
+      <button onclick="filterBrand('Renner',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Renner</button>
+      <button onclick="filterBrand('Puma',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Puma</button>
+      <button onclick="filterBrand('Lacoste',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">Lacoste</button>
+      <button onclick="filterBrand('C&A',this)" class="brand-btn text-[10px] font-bold px-3.5 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:bg-stone-100 transition-all whitespace-nowrap">C&A</button>
+    </div></div>
+    <p id="results-count" class="text-[11px] text-stone-400 mb-5 text-center"></p>
+    <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"></div>
+    <div id="load-more-wrap" class="text-center mt-8"><button onclick="loadMore()" class="bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs uppercase tracking-wider px-8 py-3.5 rounded-full transition-colors inline-flex items-center gap-2">Carregar Mais <span class="iconify" data-icon="lucide:chevron-down" data-width="14" data-height="14"></span></button></div>
+  </div>
+</section>
+
+<!-- OFERTAS -->
+<section id="ofertas" class="py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8"><div class="inline-flex items-center gap-2 bg-red-50 border border-red-100 rounded-full px-4 py-1.5 mb-3"><span class="iconify text-red-500" data-icon="lucide:flame" data-width="13" data-height="13"></span><span class="text-[10px] font-black uppercase tracking-wider text-red-600">Até R$49,90</span></div><h2 class="font-serif text-3xl font-bold tracking-tight text-stone-900">Ofertas Insanas</h2></div>
+    <div id="ofertas-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+  </div>
+</section>
+
+<!-- BANNER CONTA -->
+<section class="relative py-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1920&h=600&fit=crop" alt="" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-stone-900/70 backdrop-blur-[2px]"></div>
+  <div class="relative z-10 max-w-2xl mx-auto text-center px-4">
+    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-stone-100 tracking-tight leading-none mb-4">Crie sua conta<br><span class="text-orange-400">ganhe 10% OFF</span></h2>
+    <p class="text-stone-300 font-light mb-7">Cadastro em 30 segundos. Cupom aplicado automaticamente.</p>
+    <button onclick="openAuth('register')" class="bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm px-10 py-4 rounded-full transition-colors inline-flex items-center gap-2 shadow-lg shadow-orange-600/25">Criar Minha Conta</button>
+  </div>
+</section>
+
+<!-- REDES SOCIAIS -->
+<section class="py-12 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <p class="text-[11px] font-black uppercase tracking-[0.2em] text-orange-600 mb-3">Siga a gente</p>
+    <h2 class="font-serif text-3xl font-bold tracking-tight text-stone-900 mb-8">Nas Redes Sociais</h2>
+    <div class="grid grid-cols-3 gap-4 sm:gap-6 max-w-lg mx-auto">
+      <a href="https://instagram.com" target="_blank" class="group bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all hover:shadow-xl hover:shadow-pink-500/25 hover:-translate-y-1">
+        <span class="iconify text-white" data-icon="lucide:instagram" data-width="32" data-height="32"></span>
+        <div>
+          <p class="text-sm font-black text-white">Instagram</p>
+          <p class="text-[10px] text-white/80">@wgiavendas</p>
+        </div>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="group bg-blue-600 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-1">
+        <span class="iconify text-white" data-icon="lucide:facebook" data-width="32" data-height="32"></span>
+        <div>
+          <p class="text-sm font-black text-white">Facebook</p>
+          <p class="text-[10px] text-white/80">WGIA Vendas</p>
+        </div>
+      </a>
+      <a href="https://wa.me/5511999999999" target="_blank" class="group bg-green-500 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center gap-3 transition-all hover:shadow-xl hover:shadow-green-500/25 hover:-translate-y-1">
+        <span class="iconify text-white" data-icon="lucide:message-circle" data-width="32" data-height="32"></span>
+        <div>
+          <p class="text-sm font-black text-white">WhatsApp</p>
+          <p class="text-[10px] text-white/80">(11) 99999-9999</p>
+        </div>
+      </a>
+    </div>
+    <p class="text-xs text-stone-400 mt-6">Chama no WhatsApp! Atendemos rápido 🚀</p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="contato" class="py-12 bg-stone-900">
+  <div class="max-w-xl mx-auto px-4 text-center">
+    <span class="iconify text-orange-400 mb-3 inline-block" data-icon="lucide:bell-ring" data-width="26" data-height="26"></span>
+    <h2 class="font-serif text-2xl font-bold tracking-tight text-stone-100 mb-2">Ofertas por WhatsApp</h2>
+    <form onsubmit="handleNL(event)" class="flex flex-col sm:flex-row gap-3 mt-6">
+      <input type="tel" required placeholder="(11) 99999-9999" class="flex-1 px-5 py-3.5 rounded-full border border-stone-700 bg-stone-800 text-stone-100 text-sm placeholder-stone-500 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all">
+      <button type="submit" class="bg-green-600 hover:bg-green-500 text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors whitespace-nowrap inline-flex items-center gap-2"><span class="iconify" data-icon="lucide:message-circle" data-width="16" data-height="16"></span>Quero Receber</button>
+    </form>
+    <p id="nl-msg" class="text-xs text-emerald-400 mt-3 hidden"><span class="iconify inline-block align-middle mr-1" data-icon="lucide:check-circle" data-width="13" data-height="13"></span>Cadastrado!</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-stone-950 border-t border-stone-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <a href="#" class="flex items-center gap-1 mb-3"><span class="iconify text-orange-500" data-icon="lucide:flame" data-width="16" data-height="16"></span><span class="font-serif text-lg font-bold text-stone-100">WGIA<span class="text-orange-400">VENDAS</span></span></a>
+        <p class="text-xs text-stone-500 font-light leading-relaxed mb-4">Roupas de marca com os menores preços do Brasil.</p>
+        <div class="flex gap-3">
+          <a href="https://instagram.com" target="_blank" class="w-9 h-9 bg-stone-800 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 rounded-lg flex items-center justify-center text-stone-400 hover:text-white transition-all"><span class="iconify" data-icon="lucide:instagram" data-width="16" data-height="16"></span></a>
+          <a href="https://facebook.com" target="_blank" class="w-9 h-9 bg-stone-800 hover:bg-blue-600 rounded-lg flex items-center justify-center text-stone-400 hover:text-white transition-all"><span class="iconify" data-icon="lucide:facebook" data-width="16" data-height="16"></span></a>
+          <a href="https://wa.me/5511999999999" target="_blank" class="w-9 h-9 bg-stone-800 hover:bg-green-500 rounded-lg flex items-center justify-center text-stone-400 hover:text-white transition-all"><span class="iconify" data-icon="lucide:message-circle" data-width="16" data-height="16"></span></a>
+          <a href="https://tiktok.com" target="_blank" class="w-9 h-9 bg-stone-800 hover:bg-stone-700 rounded-lg flex items-center justify-center text-stone-400 hover:text-white transition-all"><span class="iconify" data-icon="simple-icons:tiktok" data-width="14" data-height="14"></span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-[11px] font-bold text-stone-300 mb-3 uppercase tracking-wider">Categorias</h4>
+        <ul class="space-y-2"><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Camisetas</a></li><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Moletons</a></li><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Calças & Jeans</a></li><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Jaquetas</a></li><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Vestidos</a></li><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Tênis</a></li><li><a href="#produtos" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Pijamas</a></li></ul>
+      </div>
+      <div>
+        <h4 class="text-[11px] font-bold text-stone-300 mb-3 uppercase tracking-wider">Contato</h4>
+        <ul class="space-y-2">
+          <li><a href="https://wa.me/5511999999999" target="_blank" class="flex items-center gap-2 text-xs text-stone-500 hover:text-green-400 transition-colors"><span class="iconify" data-icon="lucide:message-circle" data-width="12" data-height="12"></span>(11) 99999-9999</a></li>
+          <li><a href="https://instagram.com" target="_blank" class="flex items-center gap-2 text-xs text-stone-500 hover:text-pink-400 transition-colors"><span class="iconify" data-icon="lucide:instagram" data-width="12" data-height="12"></span>@wgiavendas</a></li>
+          <li><a href="https://facebook.com" target="_blank" class="flex items-center gap-2 text-xs text-stone-500 hover:text-blue-400 transition-colors"><span class="iconify" data-icon="lucide:facebook" data-width="12" data-height="12"></span>fb.com/wgiavendas</a></li>
+          <li><a href="mailto:contato@wgiavendas.com" class="flex items-center gap-2 text-xs text-stone-500 hover:text-orange-400 transition-colors"><span class="iconify" data-icon="lucide:mail" data-width="12" data-height="12"></span>contato@wgiavendas.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[11px] font-bold text-stone-300 mb-3 uppercase tracking-wider">Ajuda</h4>
+        <ul class="space-y-2"><li><a href="#" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Como comprar</a></li><li><a href="#" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Rastrear pedido</a></li><li><a href="#" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Trocas</a></li><li><a href="#" class="text-xs text-stone-500 hover:text-orange-400 transition-colors">Tamanhos</a></li></ul>
+      </div>
+    </div>
+    <p class="text-[10px] text-stone-600 text-center">© 2025 WGIA VENDAS. Fotos via Unsplash.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vi%20o%20site%20da%20WGIA%20Vendas%20e%20quero%20saber%20mais!" target="_blank" class="whatsapp-float" title="Fale conosco no WhatsApp">
+  <span class="iconify text-white" data-icon="lucide:message-circle" data-width="28" data-height="28"></span>
+</a>
+
+<!-- ========== MODAL AUTH ========== -->
+<div id="auth-modal" class="fixed inset-0 z-[80] hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeAuth()"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto no-scrollbar animate-scale-in">
+      <button onclick="closeAuth()" class="absolute top-4 right-4 w-8 h-8 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center transition-colors z-10"><span class="iconify text-stone-500" data-icon="lucide:x" data-width="16" data-height="16"></span></button>
+      <div id="auth-success" class="hidden p-8 text-center">
+        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="iconify text-emerald-500" data-icon="lucide:check" data-width="32" data-height="32"></span></div>
+        <h2 class="font-serif text-2xl font-bold text-stone-900 mb-2" id="success-title">Conta Criada!</h2>
+        <p class="text-sm text-stone-500 font-light mb-6" id="success-msg"></p>
+        <div id="coupon-box" class="hidden bg-orange-50 border-2 border-dashed border-orange-300 rounded-xl p-4 mb-6"><p class="text-[10px] font-black uppercase tracking-wider text-orange-600 mb-1">Seu cupom 10% OFF</p><p class="text-xl font-black text-orange-600 tracking-widest">WGIA10</p></div>
+        <button onclick="closeAuth()" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm py-3.5 rounded-full transition-colors">Começar a Comprar</button>
+      </div>
+      <div id="auth-forms">
+        <div class="text-center pt-8 pb-2 px-6"><div class="flex items-center justify-center gap-1 mb-1"><span class="iconify text-orange-500" data-icon="lucide:flame" data-width="20" data-height="20"></span><span class="font-serif text-xl font-bold text-stone-900">WGIA<span class="text-orange-500">VENDAS</span></span></div></div>
+        <div class="flex border-b border-stone-100 px-6 mb-6"><button onclick="switchTab('login')" id="tab-login" class="tab-btn active">Entrar</button><button onclick="switchTab('register')" id="tab-register" class="tab-btn">Criar Conta</button></div>
+        <div id="form-login" class="px-6 pb-8">
+          <form onsubmit="handleLogin(event)" class="space-y-4" novalidate>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">E-mail</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:mail" data-width="16" data-height="16"></span><input type="email" id="login-email" required placeholder="seu@email.com" class="input-field pl-11" oninput="clearFieldError(this)"></div><div class="field-error" id="err-login-email"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">Senha</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:lock" data-width="16" data-height="16"></span><input type="password" id="login-pass" required placeholder="Sua senha" class="input-field pl-11 pr-11" oninput="clearFieldError(this)"><button type="button" onclick="togglePass('login-pass',this)" class="password-toggle"><span class="iconify" data-icon="lucide:eye-off" data-width="16" data-height="16"></span></button></div><div class="field-error" id="err-login-pass"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div class="flex items-center justify-between"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded border-stone-300 text-orange-600 focus:ring-orange-500"><span class="text-xs text-stone-600">Lembrar</span></label><button type="button" onclick="switchTab('forgot')" class="text-xs font-semibold text-orange-600 hover:text-orange-700">Esqueci a senha</button></div>
+            <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm py-3.5 rounded-full transition-colors flex items-center justify-center gap-2">Entrar <span class="iconify" data-icon="lucide:arrow-right" data-width="15" data-height="15"></span></button>
+          </form>
+          <div class="mt-6"><div class="flex items-center gap-3 mb-4"><div class="flex-1 h-px bg-stone-200"></div><span class="text-[10px] text-stone-400 uppercase tracking-wider">ou</span><div class="flex-1 h-px bg-stone-200"></div></div><div class="grid grid-cols-2 gap-3"><a href="https://accounts.google.com" target="_blank" class="flex items-center justify-center gap-2 border border-stone-200 hover:bg-stone-50 rounded-xl py-2.5 transition-colors"><span class="iconify text-stone-600" data-icon="logos:google-icon" data-width="18" data-height="18"></span><span class="text-xs font-semibold text-stone-600">Google</span></a><a href="https://facebook.com" target="_blank" class="flex items-center justify-center gap-2 border border-stone-200 hover:bg-stone-50 rounded-xl py-2.5 transition-colors"><span class="iconify text-blue-600" data-icon="logos:facebook" data-width="18" data-height="18"></span><span class="text-xs font-semibold text-stone-600">Facebook</span></a></div></div>
+          <p class="text-center text-xs text-stone-400 mt-5">Não tem conta? <button onclick="switchTab('register')" class="font-bold text-orange-600">Criar agora</button></p>
+        </div>
+        <div id="form-register" class="px-6 pb-8 hidden">
+          <form onsubmit="handleRegister(event)" class="space-y-3.5" novalidate>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">Nome completo *</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:user" data-width="16" data-height="16"></span><input type="text" id="reg-name" required placeholder="Ex: João da Silva" class="input-field pl-11" oninput="clearFieldError(this)"></div><div class="field-error" id="err-reg-name"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">CPF *</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:file-text" data-width="16" data-height="16"></span><input type="text" id="reg-cpf" required placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this);clearFieldError(this)" class="input-field pl-11"></div><div class="field-error" id="err-reg-cpf"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">WhatsApp *</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:phone" data-width="16" data-height="16"></span><input type="tel" id="reg-phone" required placeholder="(62) 99124-6952" maxlength="15" oninput="maskPhone(this);clearFieldError(this)" class="input-field pl-11"></div><div class="field-error" id="err-reg-phone"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">E-mail *</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:mail" data-width="16" data-height="16"></span><input type="email" id="reg-email" required placeholder="seu@email.com" class="input-field pl-11" oninput="clearFieldError(this)"></div><div class="field-error" id="err-reg-email"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">Senha *</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:lock" data-width="16" data-height="16"></span><input type="password" id="reg-pass" required placeholder="Mínimo 6 caracteres" minlength="6" oninput="checkStrength(this.value);clearFieldError(this)" class="input-field pl-11 pr-11"><button type="button" onclick="togglePass('reg-pass',this)" class="password-toggle"><span class="iconify" data-icon="lucide:eye-off" data-width="16" data-height="16"></span></button></div><div class="mt-2"><div class="flex gap-1"><div id="str-1" class="strength-bar flex-1 bg-stone-200"></div><div id="str-2" class="strength-bar flex-1 bg-stone-200"></div><div id="str-3" class="strength-bar flex-1 bg-stone-200"></div><div id="str-4" class="strength-bar flex-1 bg-stone-200"></div></div><p id="str-text" class="text-[10px] text-stone-400 mt-1"></p></div><div class="field-error" id="err-reg-pass"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div><label class="text-xs font-semibold text-stone-700 mb-1.5 block">Confirmar senha *</label><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:lock" data-width="16" data-height="16"></span><input type="password" id="reg-pass2" required placeholder="Repita a senha" class="input-field pl-11" oninput="clearFieldError(this)"></div><div class="field-error" id="err-reg-pass2"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div></div>
+            <div class="flex items-start gap-2 pt-1"><input type="checkbox" id="reg-terms" class="w-4 h-4 rounded border-stone-300 text-orange-600 focus:ring-orange-500 mt-0.5"><label for="reg-terms" class="text-xs text-stone-500 leading-relaxed">Li e aceito os <a href="#" class="text-orange-600 font-semibold hover:underline">Termos</a> e a <a href="#" class="text-orange-600 font-semibold hover:underline">Privacidade</a> *</label></div>
+            <div class="field-error" id="err-reg-terms"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div>
+            <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm py-3.5 rounded-full transition-colors flex items-center justify-center gap-2">Criar Minha Conta <span class="iconify" data-icon="lucide:user-plus" data-width="15" data-height="15"></span></button>
+          </form>
+          <p class="text-center text-xs text-stone-400 mt-5">Já tem conta? <button onclick="switchTab('login')" class="font-bold text-orange-600">Fazer login</button></p>
+        </div>
+        <div id="form-forgot" class="px-6 pb-8 hidden">
+          <div class="text-center mb-6"><div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="iconify text-orange-600" data-icon="lucide:mail" data-width="22" data-height="22"></span></div><h3 class="text-base font-bold text-stone-900">Recuperar senha</h3><p class="text-xs text-stone-500 mt-1">Enviaremos um código para seu e-mail.</p></div>
+          <form onsubmit="handleForgot(event)" class="space-y-4" novalidate><div class="relative"><span class="iconify absolute left-4 top-1/2 -translate-y-1/2 text-stone-400" data-icon="lucide:mail" data-width="16" data-height="16"></span><input type="email" id="forgot-email" required placeholder="seu@email.com" class="input-field pl-11" oninput="clearFieldError(this)"></div><div class="field-error" id="err-forgot-email"><span class="iconify" data-icon="lucide:alert-circle" data-width="12" data-height="12"></span><span></span></div><button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm py-3.5 rounded-full transition-colors">Enviar código</button></form>
+          <button onclick="switchTab('login')" class="w-full text-xs text-stone-500 hover:text-stone-900 font-medium mt-4 py-2">← Voltar ao login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PERFIL -->
+<div id="profile-modal" class="fixed inset-0 z-[80] hidden"><div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeProfile()"></div><div class="absolute inset-0 flex items-center justify-center p-4"><div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar animate-scale-in"><button onclick="closeProfile()" class="absolute top-4 right-4 w-8 h-8 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center transition-colors z-10"><span class="iconify text-stone-500" data-icon="lucide:x" data-width="16" data-height="16"></span></button><div class="p-6 sm:p-8"><div class="text-center mb-6"><div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3"><span class="iconify text-orange-600" data-icon="lucide:user" data-width="32" data-height="32"></span></div><h2 class="font-serif text-xl font-bold text-stone-900" id="profile-name"></h2><p class="text-xs text-stone-400" id="profile-email"></p></div><div class="space-y-3"><div class="flex justify-between py-3 border-b border-stone-100"><span class="text-xs text-stone-500">CPF</span><span class="text-xs font-semibold text-stone-900" id="profile-cpf"></span></div><div class="flex justify-between py-3 border-b border-stone-100"><span class="text-xs text-stone-500">Telefone</span><span class="text-xs font-semibold text-stone-900" id="profile-phone"></span></div><div class="flex justify-between py-3 border-b border-stone-100"><span class="text-xs text-stone-500">Membro desde</span><span class="text-xs font-semibold text-stone-900" id="profile-since"></span></div><div class="flex justify-between py-3"><span class="text-xs text-stone-500">Pedidos</span><span class="text-xs font-semibold text-orange-600" id="profile-orders">0</span></div></div><div class="mt-6 bg-orange-50 border border-orange-100 rounded-xl p-4 text-center"><p class="text-[10px] font-black uppercase tracking-wider text-orange-600 mb-1">Cupom exclusivo</p><p class="text-lg font-black text-orange-600 tracking-widest">WGIA10</p></div></div></div></div></div>
+
+<!-- MODAL GENÉRICO -->
+<div id="generic-modal" class="fixed inset-0 z-[80] hidden"><div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeGeneric()"></div><div class="absolute inset-0 flex items-center justify-center p-4"><div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md animate-scale-in"><button onclick="closeGeneric()" class="absolute top-4 right-4 w-8 h-8 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center transition-colors z-10"><span class="iconify text-stone-500" data-icon="lucide:x" data-width="16" data-height="16"></span></button><div class="p-6 sm:p-8 text-center"><div class="w-14 h-14 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="iconify text-stone-400" data-icon="lucide:inbox" data-width="24" data-height="24"></span></div><h3 class="font-serif text-lg font-bold text-stone-900 mb-2" id="generic-title"></h3><p class="text-sm text-stone-500 font-light" id="generic-msg"></p><button onclick="closeGeneric()" class="mt-5 bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-full transition-colors">OK</button></div></div></div></div>
+
+<!-- MODAL PRODUTO -->
+<div id="product-modal" class="fixed inset-0 z-[70] hidden"><div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div><div class="absolute inset-3 sm:inset-6 lg:inset-12 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row animate-fade-in"><button onclick="closeModal()" class="absolute top-3 right-3 z-10 w-9 h-9 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center transition-colors"><span class="iconify text-stone-600" data-icon="lucide:x" data-width="16" data-height="16"></span></button><div class="lg:w-1/2 h-56 sm:h-72 lg:h-auto bg-stone-100"><img id="modal-img" src="" class="w-full h-full object-cover"></div><div class="lg:w-1/2 p-5 sm:p-7 lg:p-9 overflow-y-auto no-scrollbar flex flex-col"><p id="modal-brand" class="text-[10px] font-black uppercase tracking-[0.15em] text-orange-600 mb-1"></p><h2 id="modal-name" class="font-serif text-xl sm:text-2xl font-bold text-stone-900 mb-2"></h2><div class="flex items-center gap-3 mb-3"><span id="modal-price" class="text-lg font-black text-orange-600"></span><span id="modal-old" class="text-sm text-stone-400 line-through"></span><span id="modal-disc" class="text-[10px] font-black text-red-500 bg-red-50 px-2 py-0.5 rounded-full hidden"></span></div><div class="mb-4"><p class="text-[10px] font-black uppercase tracking-wider text-stone-900 mb-2">Tamanho</p><div class="flex flex-wrap gap-1.5" id="modal-sizes"></div></div><div class="flex gap-3 mt-auto pt-4 border-t border-stone-100"><button onclick="addFromModal()" class="flex-1 bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm py-3.5 rounded-full transition-colors flex items-center justify-center gap-2"><span class="iconify" data-icon="lucide:shopping-bag" data-width="15" data-height="15"></span>Comprar</button><button class="w-11 h-11 border border-stone-200 rounded-full flex items-center justify-center text-stone-400 hover:text-red-500 hover:border-red-200 transition-all"><span class="iconify" data-icon="lucide:heart" data-width="16" data-height="16"></span></button></div></div></div></div>
+
+<!-- SEARCH -->
+<div id="search-modal" class="fixed inset-0 z-[70] hidden"><div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeSearch()"></div><div class="absolute top-0 left-0 right-0 bg-white shadow-2xl animate-fade-up p-4 sm:p-6"><div class="max-w-2xl mx-auto"><div class="flex items-center gap-3 border-b border-stone-200 pb-3"><span class="iconify text-stone-400" data-icon="lucide:search" data-width="20" data-height="20"></span><input id="search-input" type="text" placeholder="Buscar..." class="flex-1 text-base font-light text-stone-900 placeholder-stone-400 focus:outline-none" oninput="handleSearch(this.value)"><button onclick="closeSearch()" class="text-stone-400 hover:text-stone-900 text-xs font-bold">ESC</button></div><div id="search-results" class="pt-3 max-h-72 overflow-y-auto no-scrollbar"></div></div></div></div>
+
+<!-- CARRINHO -->
+<div id="cart-overlay" class="fixed inset-0 z-[60] hidden"><div class="overlay-bg absolute inset-0" onclick="toggleCart()"></div><div id="cart-panel" class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-in"><div class="flex items-center justify-between px-5 py-4 border-b border-stone-100"><div class="flex items-center gap-2"><h3 class="font-serif text-lg font-bold text-stone-900">Carrinho</h3><span id="cart-label" class="text-[11px] font-semibold text-stone-400 hidden"></span></div><button onclick="toggleCart()" class="text-stone-400 hover:text-stone-900"><span class="iconify" data-icon="lucide:x" data-width="20" data-height="20"></span></button></div><div id="cart-items" class="flex-1 overflow-y-auto px-5 py-3 no-scrollbar"><div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center"><span class="iconify text-stone-200 mb-2" data-icon="lucide:shopping-bag" data-width="48" data-height="48"></span><p class="text-stone-400 text-sm">Carrinho vazio</p></div></div><div id="cart-footer" class="hidden border-t border-stone-100 px-5 py-4"><div id="cart-discount-line" class="hidden mb-1"><div class="flex justify-between"><span class="text-xs text-orange-600 font-semibold">Cupom WGIA10 (10%)</span><span id="cart-discount-val" class="text-xs font-bold text-orange-600"></span></div></div><div class="flex justify-between mb-1"><span class="text-xs text-stone-500">Subtotal</span><span id="cart-sub" class="text-xs font-bold text-stone-900"></span></div><div class="flex justify-between mb-3"><span class="text-xs text-stone-500">Frete</span><span id="cart-ship" class="text-xs font-bold text-emerald-600"></span></div><div class="flex justify-between mb-1 pt-2 border-t border-stone-100"><span class="text-sm font-bold text-stone-900">Total</span><span id="cart-total" class="text-base font-black text-stone-900"></span></div><p class="text-[10px] text-stone-400 mb-3 text-right">ou 12x de <span id="cart-parc" class="font-semibold text-stone-600"></span></p><button onclick="checkout()" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm py-3.5 rounded-full transition-colors flex items-center justify-center gap-2">Finalizar <span class="iconify" data-icon="lucide:lock" data-width="13" data-height="13"></span></button><button onclick="toggleCart()" class="w-full text-xs text-stone-400 hover:text-stone-900 font-medium mt-2 py-2">← Continuar</button></div></div></div>
+
+<div id="toast-box" class="toast-box"></div>
+<div id="confetti-container"></div>
+
+<script>
+const P=[
+  {id:1,name:"Camiseta Básica Branca",brand:"Nike",cat:"camisetas",price:49.90,old:89.90,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:2,name:"Camiseta Preta Esportiva",brand:"Nike",cat:"camisetas",price:59.90,old:null,img:"https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:3,name:"Camiseta Listrada Clássica",brand:"Adidas",cat:"camisetas",price:44.90,old:79.90,img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:4,name:"Camiseta Oversized Street",brand:"Adidas",cat:"camisetas",price:54.90,old:null,img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:5,name:"Camiseta Logo GG Premium",brand:"Gucci",cat:"camisetas",price:199.90,old:349.90,img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G"]},
+  {id:6,name:"Camiseta Algodão Premium",brand:"Zara",cat:"camisetas",price:39.90,old:null,img:"https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G","GG"]},
+  {id:7,name:"Camiseta Polo Classic",brand:"Ralph Lauren",cat:"camisetas",price:89.90,old:149.90,img:"https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:8,name:"Camiseta Flag Estampada",brand:"Tommy Hilfiger",cat:"camisetas",price:59.90,old:null,img:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:9,name:"Camiseta CK Minimalista",brand:"Calvin Klein",cat:"camisetas",price:54.90,old:89.90,img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:10,name:"Camiseta Stüssy Wave",brand:"Stüssy",cat:"camisetas",price:69.90,old:99.90,img:"https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:11,name:"Camiseta Listrada Básica",brand:"Hering",cat:"camisetas",price:29.90,old:null,img:"https://images.unsplash.com/photo-1554568218-0f1715e72254?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:12,name:"Camiseta Estampa Urbana",brand:"Renner",cat:"camisetas",price:24.90,old:null,img:"https://images.unsplash.com/photo-1571455786673-9d9d6c194f90?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:13,name:"Camiseta Purinho Barata",brand:"Renner",cat:"camisetas",price:19.90,old:34.90,img:"https://images.unsplash.com/photo-1622445275576-721325763afe?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:14,name:"Camiseta Cat Sport",brand:"Puma",cat:"camisetas",price:44.90,old:null,img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:15,name:"Camiseta Polo Crocodile",brand:"Lacoste",cat:"camisetas",price:99.90,old:169.90,img:"https://images.unsplash.com/photo-1625910513413-5fc421e0a06d?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:100,name:"Camiseta Manga Longa",brand:"C&A",cat:"camisetas",price:34.90,old:null,img:"https://images.unsplash.com/photo-1618354691229-88d47f285158?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:101,name:"Camiseta Crop Top",brand:"Zara",cat:"camisetas",price:44.90,old:null,img:"https://images.unsplash.com/photo-1503341504253-dff4f04030d2?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:16,name:"Regata Fitness Sport",brand:"Nike",cat:"regatas",price:34.90,old:null,img:"https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:17,name:"Regata Básica Algodão",brand:"Adidas",cat:"regatas",price:29.90,old:49.90,img:"https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:18,name:"Regata Casual Verão",brand:"Hering",cat:"regatas",price:19.90,old:null,img:"https://images.unsplash.com/photo-1593726891090-b4c6bc09c819?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:102,name:"Regata Strappy Feminina",brand:"Zara",cat:"regatas",price:29.90,old:null,img:"https://images.unsplash.com/photo-1564859228273-274232fdb516?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:21,name:"Moletom Capuz Swoosh",brand:"Nike",cat:"moletons",price:99.90,old:169.90,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:22,name:"Moletom Trefoil Classic",brand:"Adidas",cat:"moletons",price:89.90,old:null,img:"https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:23,name:"Moletom Polo Bear",brand:"Ralph Lauren",cat:"moletons",price:149.90,old:249.90,img:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:24,name:"Moletom Tommy Bandeira",brand:"Tommy Hilfiger",cat:"moletons",price:109.90,old:null,img:"https://images.unsplash.com/photo-1614975059251-992f11792571?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:25,name:"Moletom Oversized Liso",brand:"Zara",cat:"moletons",price:79.90,old:null,img:"https://images.unsplash.com/photo-1611911813383-67769b37a148?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G","GG"]},
+  {id:26,name:"Moletom Stüssy Logo",brand:"Stüssy",cat:"moletons",price:129.90,old:null,img:"https://images.unsplash.com/photo-1622445272461-c6580cab8755?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:27,name:"Moletom Vans Classic",brand:"Vans",cat:"moletons",price:74.90,old:null,img:"https://images.unsplash.com/photo-1618354691438-25bc04584c23?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:28,name:"Moletom Puma Archive",brand:"Puma",cat:"moletons",price:69.90,old:109.90,img:"https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:29,name:"Moletom Básico Comfort",brand:"Hering",cat:"moletons",price:49.90,old:null,img:"https://images.unsplash.com/photo-1559715541-5daf8a0296d0?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:103,name:"Moletom Canga Beach",brand:"Renner",cat:"moletons",price:59.90,old:null,img:"https://images.unsplash.com/photo-1606244067219-542cf0845113?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:31,name:"Calça Jogger Tech",brand:"Nike",cat:"calcas",price:119.90,old:179.90,img:"https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:32,name:"Calça Tiro Esportiva",brand:"Adidas",cat:"calcas",price:89.90,old:null,img:"https://images.unsplash.com/photo-1580906853149-f48d04e44c4c?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:33,name:"Calça Wide Leg Social",brand:"Zara",cat:"calcas",price:79.90,old:null,img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&h=660&fit=crop",badge:"Novo",sz:["38","40","42","44","46"]},
+  {id:104,name:"Calça Moletom Comfort",brand:"C&A",cat:"calcas",price:49.90,old:null,img:"https://images.unsplash.com/photo-1580906853149-f48d04e44c4c?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:105,name:"Calça Legging Sport",brand:"Nike",cat:"calcas",price:69.90,old:null,img:"https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G","GG"]},
+  {id:36,name:"Jeans Slim Fit Escuro",brand:"Zara",cat:"jeans",price:89.90,old:null,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&h=660&fit=crop",badge:null,sz:["38","40","42","44","46"]},
+  {id:37,name:"Jeans Straight Classic",brand:"Tommy Hilfiger",cat:"jeans",price:129.90,old:199.90,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=660&fit=crop",badge:"Sale",sz:["38","40","42","44"]},
+  {id:38,name:"Jeans Destroyed Moderno",brand:"Renner",cat:"jeans",price:64.90,old:null,img:"https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=500&h=660&fit=crop",badge:"Novo",sz:["38","40","42","44","46"]},
+  {id:106,name:"Jeans Skinny Premium",brand:"Calvin Klein",cat:"jeans",price:139.90,old:219.90,img:"https://images.unsplash.com/photo-1565084888279-aca607ecce0c?w=500&h=660&fit=crop",badge:"Sale",sz:["38","40","42","44"]},
+  {id:107,name:"Jeans Relaxed Fit",brand:"Hering",cat:"jeans",price:69.90,old:null,img:"https://images.unsplash.com/photo-1604176354204-9268737828e4?w=500&h=660&fit=crop",badge:null,sz:["38","40","42","44","46"]},
+  {id:108,name:"Jeans Mom Fit Feminino",brand:"Zara",cat:"jeans",price:84.90,old:null,img:"https://images.unsplash.com/photo-1578632767115-351597cf2477?w=500&h=660&fit=crop",badge:"Novo",sz:["38","40","42","44"]},
+  {id:41,name:"Short Dri-FIT Sport",brand:"Nike",cat:"shorts",price:49.90,old:null,img:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:42,name:"Bermuda 3 Stripes",brand:"Adidas",cat:"shorts",price:44.90,old:69.90,img:"https://images.unsplash.com/photo-1562886889-50faa693c05a?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:109,name:"Short Praia Linho",brand:"Zara",cat:"shorts",price:34.90,old:null,img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:110,name:"Bermuda Cargo Utility",brand:"Puma",cat:"shorts",price:39.90,old:null,img:"https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:45,name:"Jaqueta Windrunner",brand:"Nike",cat:"jaquetas",price:129.90,old:199.90,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:46,name:"Jaqueta Track Jacket",brand:"Adidas",cat:"jaquetas",price:119.90,old:null,img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:47,name:"Jaqueta Jeans Casual",brand:"Zara",cat:"jaquetas",price:89.90,old:null,img:"https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:111,name:"Cortavento Puma Running",brand:"Puma",cat:"jaquetas",price:79.90,old:129.90,img:"https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:112,name:"Jaqueta Couro Sintético",brand:"Renner",cat:"jaquetas",price:119.90,old:null,img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:49,name:"Vestido Midi Floral",brand:"Zara",cat:"vestidos",price:89.90,old:null,img:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:50,name:"Vestido Longo Elegante",brand:"Renner",cat:"vestidos",price:59.90,old:99.90,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:113,name:"Vestido Mini Preto",brand:"Zara",cat:"vestidos",price:69.90,old:null,img:"https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?w=500&h=660&fit=crop",badge:null,sz:["P","M","G"]},
+  {id:114,name:"Vestido Tubinho CK",brand:"Calvin Klein",cat:"vestidos",price:149.90,old:229.90,img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G"]},
+  {id:52,name:"Blusa Tricô Elegante",brand:"Zara",cat:"blusas",price:69.90,old:null,img:"https://images.unsplash.com/photo-1434389677669-e08b4cda3a12?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:53,name:"Blusa Satinada Festa",brand:"Renner",cat:"blusas",price:39.90,old:null,img:"https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:115,name:"Blusa Oxford Social",brand:"Tommy Hilfiger",cat:"blusas",price:99.90,old:159.90,img:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:116,name:"Blusa Cropped Verão",brand:"Hering",cat:"blusas",price:34.90,old:null,img:"https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500&h=660&fit=crop",badge:null,sz:["P","M","G"]},
+  {id:117,name:"Saia Plissada Midi",brand:"Zara",cat:"saias",price:59.90,old:null,img:"https://images.unsplash.com/photo-1583496661160-fb5886a0uj9a?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:118,name:"Saia Jeans Casual",brand:"Renner",cat:"saias",price:39.90,old:null,img:"https://images.unsplash.com/photo-1592301933927-35b597393c0a?w=500&h=660&fit=crop",badge:null,sz:["38","40","42","44"]},
+  {id:119,name:"Saia Mini Estampada",brand:"C&A",cat:"saias",price:29.90,old:null,img:"https://images.unsplash.com/photo-1577900232427-18219b9166a0?w=500&h=660&fit=crop",badge:null,sz:["P","M","G"]},
+  {id:57,name:"Tênis Air Max Classic",brand:"Nike",cat:"tenis",price:249.90,old:449.90,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=660&fit=crop",badge:"Sale",sz:["38","39","40","41","42","43","44"]},
+  {id:58,name:"Tênis Ultraboost",brand:"Adidas",cat:"tenis",price:229.90,old:399.90,img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&h=660&fit=crop",badge:"Sale",sz:["38","39","40","41","42","43","44"]},
+  {id:59,name:"Tênis Old Skool Preto",brand:"Vans",cat:"tenis",price:149.90,old:null,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500&h=660&fit=crop",badge:null,sz:["35","36","37","38","39","40","41","42","43","44"]},
+  {id:60,name:"Tênis Campus 00s",brand:"Adidas",cat:"tenis",price:199.90,old:null,img:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500&h=660&fit=crop",badge:"Novo",sz:["38","39","40","41","42","43","44"]},
+  {id:61,name:"Tênis RS-X Colorido",brand:"Puma",cat:"tenis",price:169.90,old:279.90,img:"https://images.unsplash.com/photo-1608667508764-33cf0726b13a?w=500&h=660&fit=crop",badge:"Sale",sz:["38","39","40","41","42","43","44"]},
+  {id:62,name:"Tênis Gucci Ace",brand:"Gucci",cat:"tenis",price:449.90,old:799.90,img:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&h=660&fit=crop",badge:"Sale",sz:["39","40","41","42","43"]},
+  {id:120,name:"Tênis Nike Dunk Low",brand:"Nike",cat:"tenis",price:279.90,old:null,img:"https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=500&h=660&fit=crop",badge:"Novo",sz:["38","39","40","41","42","43","44"]},
+  {id:63,name:"Boné Swoosh Preto",brand:"Nike",cat:"chapeus",price:44.90,old:null,img:"https://images.unsplash.com/photo-1588850561407-ed78c334e67a?w=500&h=660&fit=crop",badge:null,sz:["Único"]},
+  {id:64,name:"Boné Trefoil Classic",brand:"Adidas",cat:"chapeus",price:39.90,old:null,img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=500&h=660&fit=crop",badge:null,sz:["Único"]},
+  {id:121,name:"Chapéu Palha Praia",brand:"Renner",cat:"chapeus",price:29.90,old:null,img:"https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=500&h=660&fit=crop",badge:null,sz:["Único"]},
+  {id:122,name:"Boxer CK 3 Peças",brand:"Calvin Klein",cat:"cuecas",price:49.90,old:79.90,img:"https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:123,name:"Boxer Nike Elite 3pcs",brand:"Nike",cat:"cuecas",price:39.90,old:null,img:"https://images.unsplash.com/photo-1564859228273-274232fdb516?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:124,name:"Meia Cano Alto 3pcs",brand:"Adidas",cat:"cuecas",price:24.90,old:null,img:"https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=500&h=660&fit=crop",badge:null,sz:["38/40","41/43","44/46"]},
+  {id:68,name:"Pijama Moletom Nike",brand:"Nike",cat:"pijamas",price:89.90,old:139.90,img:"https://images.unsplash.com/photo-1614975059251-992f11792571?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+  {id:69,name:"Pijama Algodão Confort",brand:"Hering",cat:"pijamas",price:49.90,old:null,img:"https://images.unsplash.com/photo-1559715541-5daf8a0296d0?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:125,name:"Pijama Seda Premium",brand:"Calvin Klein",cat:"pijamas",price:99.90,old:159.90,img:"https://images.unsplash.com/photo-1614975059251-992f11792571?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G"]},
+  {id:126,name:"Kimono Floral Feminino",brand:"Zara",cat:"kimono",price:79.90,old:null,img:"https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:127,name:"Kimono Básico Praia",brand:"Renner",cat:"kimono",price:49.90,old:null,img:"https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=500&h=660&fit=crop",badge:null,sz:["P","M","G","GG"]},
+  {id:128,name:"Macacão Jeans Casual",brand:"Zara",cat:"macacao",price:89.90,old:null,img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:129,name:"Macacão Linho Verão",brand:"Renner",cat:"macacao",price:69.90,old:99.90,img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G"]},
+  {id:130,name:"Colete Couro Sintético",brand:"Zara",cat:"coletes",price:99.90,old:null,img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&h=660&fit=crop",badge:"Novo",sz:["P","M","G"]},
+  {id:131,name:"Colete Social Xadrez",brand:"Tommy Hilfiger",cat:"coletes",price:119.90,old:189.90,img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=660&fit=crop",badge:"Sale",sz:["P","M","G","GG"]},
+];
+
+let cart=[],showCount=25,curF={cat:'todos',brand:'todas'},modalP=null,selSz=null;
+function fmt(v){return'R$ '+v.toFixed(2).replace('.',',')}
+
+function showFieldError(id,msg){const el=document.getElementById(id);el.querySelector('span:last-child').textContent=msg;el.classList.add('show');const input=el.previousElementSibling?.querySelector?.('input')||el.previousElementSibling;if(input){input.classList.add('error');input.classList.remove('ok')}}
+function clearFieldError(input){input.classList.remove('error');const errDiv=input.closest('div')?.nextElementSibling;if(errDiv&&errDiv.classList.contains('field-error')){errDiv.classList.remove('show')}}
+function clearAllErrors(){document.querySelectorAll('.field-error').forEach(e=>e.classList.remove('show'));document.querySelectorAll('.input-field').forEach(e=>{e.classList.remove('error');e.classList.remove('ok')})}
+
+function validateEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)}
+function validateCPF(cpf){cpf=cpf.replace(/\D/g,'');if(cpf.length!==11)return false;if(/^(\d)\1{10}$/.test(cpf))return false;let s=0;for(let i=0;i<9;i++)s+=parseInt(cpf[i])*(10-i);let r=11-(s%11);if(r>=10)r=0;if(parseInt(cpf[9])!==r)return false;s=0;for(let i=0;i<10;i++)s+=parseInt(cpf[i])*(11-i);r=11-(s%11);if(r>=10)r=0;return parseInt(cpf[10])===r}
+function validatePhone(p){p=p.replace(/\D/g,'');return p.length>=10&&p.length<=11}
+function validateName(n){const parts=n.trim().split(/\s+/);return parts.length>=2&&parts.every(p=>p.length>=2)}
+
+function getUsers(){return JSON.parse(localStorage.getItem('wgia_users')||'[]')}
+function saveUsers(u){localStorage.setItem('wgia_users',JSON.stringify(u))}
+function getCurrentUser(){return JSON.parse(localStorage.getItem('wgia_current')||'null')}
+function setCurrentUser(u){localStorage.setItem('wgia_current',JSON.stringify(u));updateUserUI()}
+function clearCurrentUser(){localStorage.removeItem('wgia_current');updateUserUI()}
+function updateUserUI(){const u=getCurrentUser(),dot=document.getElementById('user-dot'),btn=document.getElementById('user-btn');if(u){dot.classList.remove('hidden');btn.querySelector('.iconify').setAttribute('data-icon','lucide:user-check')}else{dot.classList.add('hidden');btn.querySelector('.iconify').setAttribute('data-icon','lucide:user')}}
+
+function handleUserClick(){const dd=document.getElementById('user-dropdown');dd.classList.toggle('hidden');if(getCurrentUser()){const u=getCurrentUser();document.getElementById('dropdown-name').textContent=u.name.split(' ')[0];document.getElementById('dropdown-email').textContent=u.email}else{dd.classList.add('hidden');openAuth('login')}}
+document.addEventListener('click',e=>{const ua=document.getElementById('user-area');if(ua&&!ua.contains(e.target))document.getElementById('user-dropdown').classList.add('hidden')});
+
+function openAuth(tab){closeAuth();document.getElementById('auth-modal').classList.remove('hidden');document.body.style.overflow='hidden';switchTab(tab);document.getElementById('auth-success').classList.add('hidden');document.getElementById('auth-forms').classList.remove('hidden');clearAllErrors()}
+function closeAuth(){document.getElementById('auth-modal').classList.add('hidden');document.body.style.overflow='';clearAllErrors()}
+function switchTab(tab){document.getElementById('form-login').classList.add('hidden');document.getElementById('form-register').classList.add('hidden');document.getElementById('form-forgot').classList.add('hidden');document.getElementById('tab-login').classList.remove('active');document.getElementById('tab-register').classList.remove('active');clearAllErrors();if(tab==='login'){document.getElementById('form-login').classList.remove('hidden');document.getElementById('tab-login').classList.add('active')}else if(tab==='register'){document.getElementById('form-register').classList.remove('hidden');document.getElementById('tab-register').classList.add('active')}else{document.getElementById('form-forgot').classList.remove('hidden')}}
+function togglePass(id,btn){const i=document.getElementById(id);const show=i.type==='password';i.type=show?'text':'password';btn.querySelector('.iconify').setAttribute('data-icon',show?'lucide:eye':'lucide:eye-off')}
+function checkStrength(v){const bars=[document.getElementById('str-1'),document.getElementById('str-2'),document.getElementById('str-3'),document.getElementById('str-4')];const txt=document.getElementById('str-text');let s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const colors=['#e7e5e4','#ef4444','#f59e0b','#22c55e'];const texts=['','Fraca','Média','Forte','Muito forte'];bars.forEach((b,i)=>{b.style.background=i<s?colors[s]:'#e7e5e4'});txt.textContent=v?texts[s]:'';txt.style.color=s<=1?'#ef4444':s<=2?'#f59e0b':'#22c55e'}
+function maskCPF(el){let v=el.value.replace(/\D/g,'');if(v.length>11)v=v.slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d)/,'$1.$2');v=v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v}
+function maskPhone(el){let v=el.value.replace(/\D/g,'');if(v.length>11)v=v.slice(0,11);v=v.replace(/^(\d{2})(\d)/,'($1) $2');v=v.replace(/(\d{5})(\d)/,'$1-$2');el.value=v}
+
+function handleLogin(e){
+  e.preventDefault();clearAllErrors();let ok=true;
+  const email=document.getElementById('login-email').value.trim().toLowerCase();const pass=document.getElementById('login-pass').value;
+  if(!email){showFieldError('err-login-email','Digite seu e-mail.');ok=false}else if(!validateEmail(email)){showFieldError('err-login-email','E-mail inválido. Ex: seu@email.com');ok=false}
+  if(!pass){showFieldError('err-login-pass','Digite sua senha.');ok=false}else if(pass.length<6){showFieldError('err-login-pass','Senha deve ter no mínimo 6 caracteres.');ok=false}
+  if(!ok)return;
+  const users=getUsers();const user=users.find(u=>u.email===email&&u.password===pass);
+  if(!user){showFieldError('err-login-email','E-mail ou senha incorretos.');document.getElementById('login-email').classList.add('error');return}
+  setCurrentUser(user);closeAuth();toast('Bem-vindo(a) de volta, '+user.name.split(' ')[0]+'!','success');
+}
+
+function handleRegister(e){
+  e.preventDefault();clearAllErrors();let ok=true;
+  const name=document.getElementById('reg-name').value.trim();const cpf=document.getElementById('reg-cpf').value.trim();const phone=document.getElementById('reg-phone').value.trim();const email=document.getElementById('reg-email').value.trim().toLowerCase();const pass=document.getElementById('reg-pass').value;const pass2=document.getElementById('reg-pass2').value;const terms=document.getElementById('reg-terms').checked;
+  if(!name){showFieldError('err-reg-name','Digite seu nome completo.');ok=false}else if(!validateName(name)){showFieldError('err-reg-name','Digite nome e sobrenome. Ex: João Silva');ok=false}else if(name.length<5){showFieldError('err-reg-name','Nome muito curto.');ok=false}
+  if(!cpf){showFieldError('err-reg-cpf','Digite seu CPF.');ok=false}else if(!validateCPF(cpf)){showFieldError('err-reg-cpf','CPF inválido. Verifique os números.');ok=false}
+  if(!phone){showFieldError('err-reg-phone','Digite seu WhatsApp.');ok=false}else if(!validatePhone(phone)){showFieldError('err-reg-phone','Telefone inválido. Ex: (11) 99999-9999');ok=false}
+  if(!email){showFieldError('err-reg-email','Digite seu e-mail.');ok=false}else if(!validateEmail(email)){showFieldError('err-reg-email','E-mail inválido. Ex: seu@email.com');ok=false}
+  if(!pass){showFieldError('err-reg-pass','Digite uma senha.');ok=false}else if(pass.length<6){showFieldError('err-reg-pass','Senha deve ter no mínimo 6 caracteres.');ok=false}
+  if(!pass2){showFieldError('err-reg-pass2','Confirme sua senha.');ok=false}else if(pass!==pass2){showFieldError('err-reg-pass2','As senhas não coincidem.');ok=false}
+  if(!terms){showFieldError('err-reg-terms','Você precisa aceitar os termos.');ok=false}
+  if(!ok)return;
+  const users=getUsers();
+  if(users.find(u=>u.email===email)){showFieldError('err-reg-email','Este e-mail já está cadastrado.');document.getElementById('reg-email').classList.add('error');return}
+  if(users.find(u=>u.cpf===cpf)){showFieldError('err-reg-cpf','Este CPF já está cadastrado.');document.getElementById('reg-cpf').classList.add('error');return}
+  const newUser={id:Date.now(),name,cpf,phone,email,password:pass,createdAt:new Date().toISOString(),orders:0};
+  users.push(newUser);saveUsers(users);setCurrentUser(newUser);
+  document.getElementById('auth-forms').classList.add('hidden');document.getElementById('auth-success').classList.remove('hidden');
+  document.getElementById('success-title').textContent='Conta Criada com Sucesso!';
+  document.getElementById('success-msg').textContent='Bem-vindo(a), '+name.split(' ')[0]+'! Seu cupom de 10% OFF está pronto.';
+  document.getElementById('coupon-box').classList.remove('hidden');
+  launchConfetti();
+}
+
+function handleForgot(e){
+  e.preventDefault();clearAllErrors();let ok=true;
+  const email=document.getElementById('forgot-email').value.trim().toLowerCase();
+  if(!email){showFieldError('err-forgot-email','Digite seu e-mail.');ok=false}else if(!validateEmail(email)){showFieldError('err-forgot-email','E-mail inválido.');ok=false}
+  if(!ok)return;
+  document.getElementById('form-forgot').innerHTML='<div class="text-center py-6"><div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4"><span class="iconify text-emerald-500" data-icon="lucide:check" data-width="28" data-height="28"></span></div><h3 class="text-base font-bold text-stone-900 mb-2">Código enviado!</h3><p class="text-sm text-stone-500 font-light">Verifique seu e-mail para redefinir a senha.</p><button onclick="switchTab(\'login\')" class="mt-5 text-xs font-bold text-orange-600 hover:text-orange-700">← Voltar ao login</button></div>';
+}
+
+function logout(){clearCurrentUser();document.getElementById('user-dropdown').classList.add('hidden');toast('Você saiu da conta.','info')}
+
+function launchConfetti(){const c=document.getElementById('confetti-container');const colors=['#ea580c','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899'];for(let i=0;i<50;i++){const p=document.createElement('div');p.className='confetti-piece animate-float-up';p.style.left=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];p.style.animationDelay=Math.random()*1+'s';p.style.animationDuration=(1+Math.random()*1.5)+'s';p.style.width=(4+Math.random()*8)+'px';p.style.height=(4+Math.random()*8)+'px';p.style.borderRadius=Math.random()>0.5?'50%':'2px';c.appendChild(p)}setTimeout(()=>c.innerHTML='',3000)}
+
+function openProfile(){document.getElementById('user-dropdown').classList.add('hidden');const u=getCurrentUser();if(!u)return;document.getElementById('profile-name').textContent=u.name;document.getElementById('profile-email').textContent=u.email;document.getElementById('profile-cpf').textContent=u.cpf;document.getElementById('profile-phone').textContent=u.phone;document.getElementById('profile-since').textContent=new Date(u.createdAt).toLocaleDateString('pt-BR');document.getElementById('profile-orders').textContent=u.orders+' pedidos';document.getElementById('profile-modal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeProfile(){document.getElementById('profile-modal').classList.add('hidden');document.body.style.overflow=''}
+function openOrders(){document.getElementById('user-dropdown').classList.add('hidden');document.getElementById('generic-title').textContent='Meus Pedidos';document.getElementById('generic-msg').textContent='Nenhum pedido ainda. Faça sua primeira compra!';document.getElementById('generic-modal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function openAddresses(){document.getElementById('user-dropdown').classList.add('hidden');document.getElementById('generic-title').textContent='Meus Endereços';document.getElementById('generic-msg').textContent='Nenhum endereço. Adicione no checkout!';document.getElementById('generic-modal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeGeneric(){document.getElementById('generic-modal').classList.add('hidden');document.body.style.overflow=''}
+
+function renderProducts(){const g=document.getElementById('products-grid'),c=document.getElementById('results-count');let f=P;if(curF.cat!=='todos')f=f.filter(p=>p.cat===curF.cat);if(curF.brand!=='todas')f=f.filter(p=>p.brand===curF.brand);c.textContent=f.length+' produto'+(f.length!==1?'s':'');const vis=f.slice(0,showCount);g.innerHTML='';if(!vis.length){g.innerHTML='<div class="col-span-full flex flex-col items-center py-16 text-center"><span class="iconify text-stone-200 mb-2" data-icon="lucide:search-x" data-width="40" data-height="40"></span><p class="text-stone-400 text-sm">Nenhum produto</p></div>';document.getElementById('load-more-wrap').classList.add('hidden');return}document.getElementById('load-more-wrap').classList.toggle('hidden',vis.length>=f.length);vis.forEach((p,i)=>{const d=p.old?Math.round((1-p.price/p.old)*100):0;const bc=p.badge==='Sale'?'bg-red-500':p.badge==='Novo'?'bg-stone-900':'';const e=document.createElement('div');e.className='product-card group opacity-0 animate-fade-up cursor-pointer';e.style.animationDelay=i*0.025+'s';e.innerHTML=`<div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-stone-100" onclick="openModal(${p.id})"><img src="${p.img}" alt="${p.name}" class="product-img w-full h-full object-cover transition-transform duration-500" loading="lazy">${p.badge?`<span class="absolute top-2 left-2 ${bc} text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">${p.badge}</span>`:''}${d?`<span class="absolute top-2 right-2 bg-white/90 backdrop-blur text-red-500 text-[9px] font-black px-1.5 py-0.5 rounded-full">-${d}%</span>`:''}<div class="quick-add absolute bottom-2 left-2 right-2" onclick="event.stopPropagation()"><button onclick="addToCart(${p.id})" class="w-full bg-stone-900/90 backdrop-blur hover:bg-orange-600 text-white text-[10px] font-black py-2 rounded-lg transition-colors flex items-center justify-center gap-1 uppercase tracking-wider"><span class="iconify" data-icon="lucide:plus" data-width="11" data-height="11"></span>Comprar</button></div></div><div onclick="openModal(${p.id})"><p class="text-[9px] font-black uppercase tracking-[0.1em] text-orange-600 mb-0.5">${p.brand}</p><h3 class="text-[11px] sm:text-xs font-medium text-stone-900 leading-snug mb-1 group-hover:text-orange-600 transition-colors truncate">${p.name}</h3><div class="flex items-center gap-1.5"><span class="text-xs sm:text-sm font-black text-orange-600">${fmt(p.price)}</span>${p.old?`<span class="text-[10px] text-stone-400 line-through">${fmt(p.old)}</span>`:''}</div></div>`;g.appendChild(e)})}
+function loadMore(){showCount+=25;renderProducts()}
+function renderOfertas(){const g=document.getElementById('ofertas-grid'),o=P.filter(p=>p.price<=49.90).slice(0,10);g.innerHTML='';o.forEach((p,i)=>{const d=p.old?Math.round((1-p.price/p.old)*100):0;const e=document.createElement('div');e.className='product-card group opacity-0 animate-fade-up cursor-pointer';e.style.animationDelay=i*0.05+'s';e.innerHTML=`<div class="relative aspect-[3/4] rounded-xl overflow-hidden mb-2 bg-stone-100" onclick="openModal(${p.id})"><img src="${p.img}" alt="${p.name}" class="product-img w-full h-full object-cover transition-transform duration-500" loading="lazy"><span class="absolute top-2 left-2 bg-red-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">Oferta</span>${d?`<span class="absolute top-2 right-2 bg-white/90 backdrop-blur text-red-500 text-[9px] font-black px-1.5 py-0.5 rounded-full">-${d}%</span>`:''}</div><div onclick="openModal(${p.id})"><p class="text-[9px] font-black uppercase tracking-[0.1em] text-orange-600 mb-0.5">${p.brand}</p><h3 class="text-[11px] font-medium text-stone-900 leading-snug mb-1 truncate">${p.name}</h3><div class="flex items-center gap-1.5"><span class="text-sm font-black text-orange-600">${fmt(p.price)}</span>${p.old?`<span class="text-[10px] text-stone-400 line-through">${fmt(p.old)}</span>`:''}</div></div>`;g.appendChild(e)})}
+function filterCat(c,btn){curF.cat=c;document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.remove('active');b.classList.add('text-stone-500')});btn.classList.add('active');btn.classList.remove('text-stone-500');showCount=25;renderProducts()}
+function filterBrand(b,btn){curF.brand=b;document.querySelectorAll('.brand-btn').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');showCount=25;renderProducts()}
+
+function addToCart(id,size){const p=P.find(x=>x.id===id);const sz=size||p.sz[Math.min(1,p.sz.length-1)];const k=id+'-'+sz;const ex=cart.find(i=>i.key===k);if(ex)ex.qty++;else cart.push({...p,key:k,size:sz,qty:1});updateCart();toast(p.brand+' — '+p.name+' adicionado!','success')}
+function removeFromCart(k){cart=cart.filter(i=>i.key!==k);updateCart()}
+function changeQty(k,d){const i=cart.find(x=>x.key===k);if(!i)return;i.qty+=d;if(i.qty<=0){removeFromCart(k);return}updateCart()}
+function updateCart(){const ce=document.getElementById('cart-count'),le=document.getElementById('cart-label'),ie=document.getElementById('cart-items'),ee=document.getElementById('cart-empty'),fe=document.getElementById('cart-footer');const ti=cart.reduce((s,i)=>s+i.qty,0);const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);const isLoggedIn=getCurrentUser();const disc=isLoggedIn?sub*0.10:0;const fsub=sub-disc;const fr=fsub>=199||isLoggedIn?0:19.90;const tot=fsub+fr;if(ti>0){ce.classList.remove('hidden');ce.textContent=ti;le.classList.remove('hidden');le.textContent='('+ti+')'}else{ce.classList.add('hidden');le.classList.add('hidden')}ie.querySelectorAll('.ci').forEach(e=>e.remove());if(!cart.length){ee.classList.remove('hidden');fe.classList.add('hidden')}else{ee.classList.add('hidden');fe.classList.remove('hidden');const dl=document.getElementById('cart-discount-line');if(isLoggedIn){dl.classList.remove('hidden');dl.classList.add('flex');document.getElementById('cart-discount-val').textContent='-'+fmt(disc)}else{dl.classList.add('hidden');dl.classList.remove('flex')}cart.forEach(i=>{const e=document.createElement('div');e.className='ci flex gap-3 py-3 border-b border-stone-50 animate-fade-in';e.innerHTML=`<img src="${i.img}" class="w-14 h-18 rounded-lg object-cover flex-shrink-0 cursor-pointer" onclick="toggleCart();openModal(${i.id})"><div class="flex-1 min-w-0"><p class="text-[9px] font-black uppercase tracking-wider text-orange-600">${i.brand}</p><h4 class="text-[11px] font-medium text-stone-900 truncate">${i.name}</h4><p class="text-[10px] text-stone-400">Tam: ${i.size}</p><div class="flex items-center justify-between mt-1.5"><div class="flex items-center border border-stone-200 rounded-lg overflow-hidden"><button onclick="changeQty('${i.key}',-1)" class="w-6 h-6 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors"><span class="iconify" data-icon="lucide:minus" data-width="9" data-height="9"></span></button><span class="w-6 h-6 flex items-center justify-center text-[10px] font-semibold text-stone-900 border-x border-stone-200">${i.qty}</span><button onclick="changeQty('${i.key}',1)" class="w-6 h-6 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors"><span class="iconify" data-icon="lucide:plus" data-width="9" data-height="9"></span></button></div><div class="flex items-center gap-2"><span class="text-[11px] font-black text-stone-900">${fmt(i.price*i.qty)}</span><button onclick="removeFromCart('${i.key}')" class="text-stone-300 hover:text-red-500 transition-colors"><span class="iconify" data-icon="lucide:trash-2" data-width="12" data-height="12"></span></button></div></div></div>`;ie.appendChild(e)});document.getElementById('cart-sub').textContent=fmt(sub);const fs=document.getElementById('cart-ship');fs.textContent=fr===0?'Grátis':fmt(fr);fs.className=fr===0?'text-xs font-bold text-emerald-600':'text-xs font-bold text-stone-900';document.getElementById('cart-total').textContent=fmt(tot);document.getElementById('cart-parc').textContent=fmt(tot/12)}}
+function toggleCart(){const o=document.getElementById('cart-overlay'),p=document.getElementById('cart-panel');if(o.classList.contains('hidden')){o.classList.remove('hidden');p.classList.remove('animate-slide-out');p.classList.add('animate-slide-in');document.body.style.overflow='hidden'}else{p.classList.remove('animate-slide-in');p.classList.add('animate-slide-out');setTimeout(()=>{o.classList.add('hidden');document.body.style.overflow=''},250)}}
+function checkout(){if(!cart.length)return;const t=cart.reduce((s,i)=>s+i.price*i.qty,0);const u=getCurrentUser();if(!u){toast('Faça login para finalizar!','info');closeAuth();openAuth('login');return}const disc=t*0.10;const tot=t-disc;toast('Pedido realizado! Total: '+fmt(tot),'success');cart=[];updateCart();setTimeout(()=>toggleCart(),700)}
+
+function openModal(id){const p=P.find(x=>x.id===id);if(!p)return;modalP=p;selSz=null;document.getElementById('modal-img').src=p.img;document.getElementById('modal-brand').textContent=p.brand;document.getElementById('modal-name').textContent=p.name;document.getElementById('modal-price').textContent=fmt(p.price);const oe=document.getElementById('modal-old'),de=document.getElementById('modal-disc');if(p.old){oe.textContent=fmt(p.old);oe.classList.remove('hidden');de.textContent='-'+Math.round((1-p.price/p.old)*100)+'%';de.classList.remove('hidden')}else{oe.classList.add('hidden');de.classList.add('hidden')}const se=document.getElementById('modal-sizes');se.innerHTML='';p.sz.forEach(s=>{const b=document.createElement('button');b.className='size-btn';b.textContent=s;b.onclick=()=>{se.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selSz=s};se.appendChild(b)});document.getElementById('product-modal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('product-modal').classList.add('hidden');document.body.style.overflow=''}
+function addFromModal(){if(!selSz){toast('Selecione um tamanho!','info');return}addToCart(modalP.id,selSz);closeModal()}
+
+function openSearch(){document.getElementById('search-modal').classList.remove('hidden');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('search-input').focus(),100)}
+function closeSearch(){document.getElementById('search-modal').classList.add('hidden');document.body.style.overflow='';document.getElementById('search-input').value='';document.getElementById('search-results').innerHTML=''}
+function handleSearch(q){const r=document.getElementById('search-results');if(q.length<2){r.innerHTML='';return}const f=P.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.brand.toLowerCase().includes(q.toLowerCase())||p.cat.toLowerCase().includes(q.toLowerCase()));if(!f.length){r.innerHTML='<p class="text-sm text-stone-400 py-3">Nada encontrado.</p>';return}r.innerHTML=f.slice(0,6).map(p=>`<button onclick="closeSearch();openModal(${p.id})" class="flex items-center gap-3 w-full py-2 hover:bg-stone-50 rounded-lg px-2 transition-colors text-left"><img src="${p.img}" class="w-10 h-12 rounded-lg object-cover flex-shrink-0"><div class="min-w-0"><p class="text-[9px] font-black uppercase tracking-wider text-orange-600">${p.brand}</p><p class="text-xs font-medium text-stone-900 truncate">${p.name}</p><p class="text-[11px] font-black text-orange-600">${fmt(p.price)}</p></div></button>`).join('')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeModal();closeAuth();closeProfile();closeGeneric()}});
+
+function toggleMobileMenu(){document.getElementById('mobile-menu').classList.toggle('hidden')}
+function handleNL(e){e.preventDefault();const m=document.getElementById('nl-msg');m.classList.remove('hidden');e.target.reset();setTimeout(()=>m.classList.add('hidden'),4000)}
+
+function toast(msg,type){const box=document.getElementById('toast-box');const t=document.createElement('div');const bg=type==='success'?'bg-emerald-600':type==='error'?'bg-red-500':'bg-stone-800';t.className='animate-toast-in '+bg+' text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 max-w-xs';const icon=type==='success'?'lucide:check-circle':type==='error'?'lucide:alert-circle':'lucide:info';t.innerHTML=`<span class="iconify flex-shrink-0" data-icon="${icon}" data-width="14" data-height="14"></span><span>${msg}</span>`;box.appendChild(t);setTimeout(()=>{t.classList.remove('animate-toast-in');t.classList.add('animate-toast-out');setTimeout(()=>t.remove(),250)},3000)}
+
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');if(window.scrollY>50){n.style.background='rgba(28,25,23,.95)';n.style.backdropFilter='blur(12px)';n.style.boxShadow='0 4px 20px rgba(0,0,0,.3)'}else{n.style.background='transparent';n.style.backdropFilter='none';n.style.boxShadow='none'}});
+
+renderProducts();renderOfertas();updateUserUI();
+</script>
+</body>
+</html>
